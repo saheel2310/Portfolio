@@ -1,6 +1,7 @@
 services:
   - type: web
     name: saheel-portfolio
-    runtime: static
-    buildCommand: echo "Static site; no build required"
-    staticPublishPath: .
+    runtime: python
+    plan: free
+    buildCommand: echo ok
+    startCommand: python server.py

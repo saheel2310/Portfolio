@@ -7,11 +7,13 @@ Defaults to port 3000.
 """
 
 import http.server
+import os
 import socketserver
 import sys
 from pathlib import Path
 
-PORT = int(sys.argv[1]) if len(sys.argv) > 1 else 3000
+PORT = int(os.environ.get("PORT", sys.argv[1] if len(sys.argv) > 1 else "3000"))
+HOST = "0.0.0.0"
 DIRECTORY = Path(__file__).resolve().parent
 
 class ThreadedHTTPServer(socketserver.ThreadingTCPServer):
@@ -27,7 +29,7 @@ class Handler(http.server.SimpleHTTPRequestHandler):
         sys.stderr.write(f"[{self.log_date_time_string()}] {format % args}\n")
 
 def run():
-    with ThreadedHTTPServer(("127.0.0.1", PORT), Handler) as httpd:
+    with ThreadedHTTPServer((HOST, PORT), Handler) as httpd:
         url = f"http://localhost:{PORT}"
         print("==================================================")
         print("Saheel Kakaiya Portfolio Server is live at:")

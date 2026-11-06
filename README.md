@@ -57,11 +57,11 @@ npx serve .
 ## 🌐 Deployment
 
 ### Deploying to Render
-This is a static site and needs no build step or runtime server. The included `render.yaml` configures a Render Static Site that publishes the repository root.
+The included `render.yaml` configures a free Python web service that serves the portfolio files with `server.py`. The app has no third-party dependencies, so the build command is `echo ok`. Free web services spin down after inactivity, so the first request after a pause may take longer.
 
 1. Push this folder to a GitHub repository.
 2. In Render, choose **New** > **Blueprint** and connect that repository.
-3. Confirm the `saheel-portfolio` Static Site service and deploy.
+3. Confirm the `saheel-portfolio` Python web service and deploy.
 
 ### Deploying to GitHub Pages
 1. Initialize a git repository and push this folder to a GitHub repository (e.g. `username.github.io` or `portfolio`):
