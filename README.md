@@ -57,7 +57,7 @@ npx serve .
 ## 🌐 Deployment
 
 ### Deploying to Render
-The included `render.yaml` configures a free Python web service that serves the portfolio files with `server.py`. The app has no third-party dependencies, so the build command is `echo ok`. Free web services spin down after inactivity, so the first request after a pause may take longer.
+The included `render.yaml` configures a free Python web service that serves the portfolio files with `server.py`. Its build command installs dependencies from `requirements.txt`; the app currently uses only Python's standard library. Free web services spin down after inactivity, so the first request after a pause may take longer.
 
 1. Push this folder to a GitHub repository.
 2. In Render, choose **New** > **Blueprint** and connect that repository.

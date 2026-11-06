@@ -3,5 +3,5 @@ services:
     name: saheel-portfolio
     runtime: python
     plan: free
-    buildCommand: echo ok
+    buildCommand: pip install -r requirements.txt
     startCommand: python server.py
