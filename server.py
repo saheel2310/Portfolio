@@ -1,13 +1,12 @@
 #!/usr/bin/env python3
 """
-Multi-threaded static server for Saheel Kakaiya's portfolio website.
+Local preview server for Saheel Kakaiya's portfolio website.
 
-Only index.html and the assets folder are served, so repository files such as
-.git, server.py and the Markdown sources are never exposed.
+Serves the public folder. The live site is hosted on Vercel and does not use this file.
 
 Usage:
     python server.py [port]
-Defaults to port 3000. The PORT environment variable (set by Render) takes priority.
+Defaults to port 3000. The PORT environment variable takes priority.
 """
 
 import http.server
@@ -18,7 +17,7 @@ from pathlib import Path
 
 PORT = int(os.environ.get("PORT", sys.argv[1] if len(sys.argv) > 1 else "3000"))
 HOST = "0.0.0.0"
-DIRECTORY = Path(__file__).resolve().parent
+DIRECTORY = Path(__file__).resolve().parent / "public"
 INDEX = DIRECTORY / "index.html"
 ASSETS = DIRECTORY / "assets"
 

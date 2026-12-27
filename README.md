@@ -31,45 +31,47 @@ The design borrows from the indoor navigation project: the hero is a floorplan, 
 
 ```text
 PORTFOLIO/
-├── index.html               # Page structure and static copy
-├── server.py                # Static server (serves only index.html and assets/)
-├── render.yaml              # Render deployment
-├── PROJECTS_PORTFOLIO.md    # Long-form case studies
-└── assets/
-    ├── css/
-    │   ├── tokens.css       # Colours, type scale, themes
-    │   ├── base.css         # Reset, buttons, shared elements
-    │   ├── sections.css     # Page sections and project drawings
-    │   └── case-study.css   # Case study view
-    ├── js/
-    │   ├── projects-data.js # All content: profile, experience, projects, skills
-    │   ├── hero-map.js      # Hero floorplan and A* search
-    │   ├── visuals.js       # One drawing per project
-    │   ├── render.js        # About, experience, skills, education
-    │   ├── projects.js      # Project list, filters, case studies
-    │   ├── motion.js        # Entrance and scroll animation
-    │   └── app.js           # Theme, navigation, start-up
-    ├── fonts/               # Archivo (self-hosted, OFL licence)
-    ├── vendor/              # Motion, trimmed to the functions used (MIT licence)
-    ├── img/                 # Favicon and social preview
-    └── resume/              # Resume PDF
+├── vercel.json              # Hosting settings
+├── server.py                # Local preview server
+├── docs/
+│   └── PROJECTS_PORTFOLIO.md # Long-form case studies
+└── public/                  # The website: everything here goes live
+    ├── index.html           # Page structure and static copy
+    └── assets/
+        ├── css/
+        │   ├── tokens.css       # Colours, type scale, themes
+        │   ├── base.css         # Reset, buttons, shared elements
+        │   ├── sections.css     # Page sections and project drawings
+        │   └── case-study.css   # Case study view
+        ├── js/
+        │   ├── projects-data.js # All content: profile, experience, projects, skills
+        │   ├── hero-map.js      # Hero floorplan and A* search
+        │   ├── visuals.js       # One drawing per project
+        │   ├── render.js        # About, experience, skills, education
+        │   ├── projects.js      # Project list, filters, case studies
+        │   ├── motion.js        # Entrance and scroll animation
+        │   └── app.js           # Theme, navigation, start-up
+        ├── fonts/               # Archivo (self-hosted, OFL licence)
+        ├── vendor/              # Motion, trimmed to the functions used (MIT licence)
+        ├── img/                 # Favicon and social preview
+        └── resume/              # Resume PDF
 ```
 
 ### Updating content
 
-Edit `assets/js/projects-data.js`:
+Edit `public/assets/js/projects-data.js`:
 
 - **Add a project:** copy an existing entry in `projects`. A drawing in `visuals.js` under the same `id` is optional.
 - **Add a repository or demo link:** fill in the project's `links`, e.g. `links: [{ label: "GitHub", url: "https://..." }]`.
 - **Add role dates or a location:** fill in `period`, `start`, `end` and `location` in `experience`. Roles with dates also appear on the timeline.
-- **Replace the resume:** overwrite `assets/resume/Saheel_Kakaiya_Resume.pdf`.
+- **Replace the resume:** overwrite `public/assets/resume/Saheel_Kakaiya_Resume.pdf`.
 
 ---
 
 ## 🚀 Quick Start (Running Locally)
 
 ### Option 1: Direct File Open (Zero Dependencies)
-Simply double-click `index.html` in your file explorer, or right-click and open with your preferred browser (Chrome, Edge, Firefox, Safari).  
+Simply double-click `public/index.html` in your file explorer, or right-click and open with your preferred browser (Chrome, Edge, Firefox, Safari).  
 *No Node.js, Python, or web server installation is required.*
 
 ### Option 2: Python Local Server
@@ -81,35 +83,15 @@ This hosts the site at `http://localhost:3000`.
 
 ### Option 3: Node / npx serve
 ```bash
-npx serve .
+npx serve public
 ```
 
 ---
 
 ## 🌐 Deployment
 
-### Deploying to Render
-The included `render.yaml` configures a free Python web service that serves the portfolio files with `server.py`. Its build command installs dependencies from `requirements.txt`; the app currently uses only Python's standard library. Free web services spin down after inactivity, so the first request after a pause may take longer.
-
-1. Push this folder to a GitHub repository.
-2. In Render, choose **New** > **Blueprint** and connect that repository.
-3. Confirm the `saheel-portfolio` Python web service and deploy.
-
-### Deploying to GitHub Pages
-1. Initialize a git repository and push this folder to a GitHub repository (e.g. `username.github.io` or `portfolio`):
-   ```bash
-   git init
-   git add .
-   git commit -m "feat: complete interactive portfolio website"
-   git remote add origin https://github.com/your-username/portfolio.git
-   git push -u origin main
-   ```
-2. On GitHub, navigate to **Settings** > **Pages**.
-3. Under **Branch**, select `main` and root `/`, then click **Save**.
-4. Your portfolio will be live at `https://your-username.github.io/portfolio/` within minutes!
-
 ### Deploying to Vercel
-The site is static, so there is nothing to build. `vercel.json` turns framework detection off and `.vercelignore` keeps the Python server and notes out of the deployment.
+The site is static, so there is nothing to build. `vercel.json` turns framework detection off and only the `public` folder is published.
 
 1. Go to [vercel.com/new](https://vercel.com/new), sign in with GitHub and import this repository.
 2. Leave the framework preset as **Other**, the root directory as `./` and the build settings empty.
