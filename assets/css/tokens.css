@@ -1,0 +1,74 @@
+/* Design tokens. Palette: #06110C (green-black), #171717 (charcoal), #A31C1B (red), plus off-white for text. */
+@font-face {
+  font-family: 'Archivo';
+  src: url('../fonts/archivo-latin-wdth.woff2') format('woff2');
+  font-weight: 100 900;
+  font-stretch: 62% 125%;
+  font-display: swap;
+}
+
+:root {
+  --signal: #a31c1b;
+  --on-signal: #ffffff;
+  --ink: #06110c;
+
+  --font: 'Archivo', 'Segoe UI', Arial, sans-serif;
+  --wide: 125%;
+  --narrow: 82%;
+
+  --text-sm: 0.9375rem;
+  --text-md: 1.0625rem;
+  --text-lg: clamp(1.1875rem, 1.05rem + 0.5vw, 1.4375rem);
+  --text-xl: clamp(1.5rem, 1.2rem + 1.2vw, 2.25rem);
+  --text-2xl: clamp(2rem, 1.4rem + 2.6vw, 3.75rem);
+  --text-3xl: clamp(2.75rem, 1.6rem + 5.4vw, 6.5rem);
+
+  --space-section: clamp(4.5rem, 3rem + 5vw, 8rem);
+  --gutter: clamp(1.25rem, 0.5rem + 3vw, 3.5rem);
+  --nav-h: 4.5rem;
+
+  --radius: 4px;
+  --ease: cubic-bezier(0.2, 0.7, 0.1, 1);
+}
+
+/* Dark set: default theme. Red is too dark to read as text or thin lines on these
+   backgrounds, so text accents use off-white and red marks get an off-white edge. */
+:root,
+[data-theme='light'] .invert {
+  --bg: #06110c;
+  --surface: #171717;
+  --surface-2: #2b2e2c;
+  --text: #f1f3f2;
+  --muted: #a9b0ac;
+  --line: rgba(241, 243, 242, 0.15);
+  --line-strong: rgba(241, 243, 242, 0.42);
+  --accent-text: #f1f3f2;
+  --route-casing: #f1f3f2;
+}
+
+/* Alternate bands in the dark theme swap the two dark colours */
+[data-theme='dark'] .invert {
+  --bg: #171717;
+  --surface: #06110c;
+}
+
+[data-theme='light'] {
+  --bg: #eef1ef;
+  --surface: #ffffff;
+  --surface-2: #d9dedb;
+  --text: #171717;
+  --muted: #505853;
+  --line: rgba(6, 17, 12, 0.16);
+  --line-strong: rgba(6, 17, 12, 0.5);
+  --accent-text: #a31c1b;
+  --route-casing: transparent;
+}
+
+[data-theme='dark'] { color-scheme: dark; }
+[data-theme='light'] { color-scheme: light; }
+
+/* Everything is sized in rem, so scaling the root scales the whole page with the
+   screen. The percentage part keeps the visitor's own font-size setting. */
+@media (min-width: 48rem) {
+  html { font-size: clamp(87.5%, 46% + 0.6vw, 150%); }
+}

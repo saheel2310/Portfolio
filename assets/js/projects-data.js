@@ -10,14 +10,17 @@ const PORTFOLIO_DATA = {
     location: "Pune, Maharashtra, India",
     email: "saheelkakaiya23@gmail.com",
     phone: "+91 9892520137",
-    linkedin: "https://linkedin.com/in/saheel2310",
-    github: "https://github.com",
+    linkedin: "https://www.linkedin.com/in/saheel-kakaiya2310/",
+    github: "https://github.com/saheel2310",
+    resume: "assets/resume/Saheel_Kakaiya_Resume.pdf",
     summary: "Computer Science Engineering graduate specializing in AI & Data Science with hands-on enterprise experience at Volkswagen Group Digital Solutions India (VWGDS) and Tata Consultancy Services (TCS). Proven track record architecting agentic AI systems, enterprise full-stack workflows, scalable machine learning forecasting models (98% accuracy), low-latency graph algorithms (<200ms), and distributed data pipelines.",
     education: {
       degree: "B.Tech in Computer Science Engineering (Artificial Intelligence & Data Science)",
       institution: "MIT World Peace University — Pune, Maharashtra",
-      timeline: "2022 – 2026",
-      cgpa: "7.06 / 10.0"
+      timeline: "Aug. 2022 – July 2026",
+      start: "2022-08",
+      end: "2026-07",
+      cgpa: "7.14 / 10.0"
     },
     topMetrics: [
       { value: "3,000+", label: "PKI Smart Cards", sub: "Enterprise authentication across 3 office locations with 0 defects" },
@@ -28,6 +31,70 @@ const PORTFOLIO_DATA = {
       { value: "12+", label: "Production & AI Projects", sub: "Spanning Enterprise Systems, GenAI, ML & Big Data" }
     ]
   },
+
+  // Leave period, start, end or location as "" to hide them. start/end use "YYYY-MM"
+  // and place the role on the timeline in the About section.
+  experience: [
+    {
+      id: "vwgds",
+      company: "Volkswagen Group Digital Solutions India",
+      short: "VWGDS",
+      role: "Software Development Engineer (SDE) Intern",
+      period: "Mar 2026 – Aug 2026",
+      start: "2026-03",
+      end: "2026-08",
+      location: "Pune, Maharashtra",
+      scope: "6 Projects + 1 Enterprise Milestone",
+      highlights: [
+        "Architected and delivered 6 enterprise-grade applications solving critical IT operations, indoor logistics, security acknowledgements, and asset lifecycle management bottlenecks.",
+        "Designed and evaluated an autonomous Agentic AI IT Support prototype with Azure OpenAI, LangGraph, and PowerShell for automated Teams & Outlook self-healing.",
+        "Built an ML workload forecasting system using XGBoost achieving 98% forecasting accuracy for IT ticket surges and capacity planning.",
+        "Developed graph-based indoor wayfinding across 3 office buildings and 8 floors with sub-200ms path computation using the A* algorithm.",
+        "Streamlined hardware reconciliation and inventory allocation pipelines with automated cross-matching and FIFO algorithms."
+      ],
+      milestone: {
+        projectId: "pki-card-rebranding",
+        label: "Enterprise Security Milestone",
+        title: "PKI Smart Card Rebranding & Provisioning",
+        text: "Participated in an intensive enterprise-wide PKI smart card reconfiguration and validation initiative for employee digital identity and authentication across 3 office locations over 4 months.",
+        stats: [
+          { value: "3,000+", label: "PKI Smart Cards Provisioned" },
+          { value: "3", label: "Office Locations Covered" },
+          { value: "160+", label: "Peak Cards / 4hr Session" },
+          { value: "0", label: "Reported Defects / Issues" }
+        ]
+      }
+    },
+    {
+      id: "tcs",
+      company: "Tata Consultancy Services",
+      short: "TCS",
+      role: "Project Intern",
+      period: "June 2025 – Dec 2025",
+      start: "2025-06",
+      end: "2025-12",
+      location: "Pune, Maharashtra",
+      scope: "2 GenAI Internship Projects",
+      highlights: [
+        "Designed and deployed production-grade GenAI pipelines for enterprise document intelligence and structured data extraction utilizing Google Gemini API and LangChain RAG.",
+        "Processed over 5,000+ complex GST tax invoices, reaching 98% field extraction accuracy and demonstrating a projected 70% reduction in manual clerical effort.",
+        "Benchmarked classical NLP (TF-IDF, Naive Bayes, Random Forest) vs. deep sequence LSTM neural networks in TensorFlow/Keras across 150,000+ customer feedback records.",
+        "Constructed containerized REST APIs with Python, FastAPI, and Flask deployed with Docker and PostgreSQL relational stores."
+      ]
+    }
+  ],
+
+  // Large showcases, in display order. Every other project appears in the index below them.
+  showcase: ["agentic-ai-it-support", "smart-indoor-navigation", "gst-invoice-processing", "operational-analytics-fte"],
+
+  // Domain filters: each groups the finer-grained domain tags used on projects.
+  domainFilters: [
+    { id: "genai", label: "GenAI & Agents", domains: ["Agentic AI", "GenAI", "RAG"] },
+    { id: "ml", label: "Machine Learning", domains: ["Machine Learning", "Deep Learning", "NLP", "Reinforcement Learning", "Data Science"] },
+    { id: "fullstack", label: "Full-Stack", domains: ["Full-Stack"] },
+    { id: "data", label: "Data & Algorithms", domains: ["Big Data", "Data Engineering", "Algorithms", "Graph Theory"] },
+    { id: "enterprise", label: "Enterprise & Security", domains: ["Enterprise Systems", "Enterprise Security", "Security", "Power Platform", "Identity Management"] }
+  ],
 
   projects: [
     // =========================================================================
@@ -42,7 +109,6 @@ const PORTFOLIO_DATA = {
       category: "vwgds",
       domain: ["Full-Stack", "Enterprise Systems", "Security"],
       featured: true,
-      image: "https://images.openai.com/static-rsc-4/LJvhz6P--Fr1AU9BzRedvcp2saqHHZqox-15QtKhnLm3sigiSU2ZCdh7zmSvKnZbjHrB4j3yjf1ZWJ_YxzcMGAhjXkm-l_5Wl-eQnZoaJ2mtSDrhzPU_rUrTTHygVdwx9zVRdRhgQRM6Ud_DjY9v-Ai9XX02aap-pvNYrduq5O4?purpose=inline",
       badgeMetric: "3,000+ Cards Supported",
       badgeType: "production",
       summary: "A secure full-stack enterprise web application developed to replace paper-based signing, scanning, and emailing with a 100% digital PKI smart card acknowledgement and archival workflow.",
@@ -67,6 +133,14 @@ const PORTFOLIO_DATA = {
         { challenge: "Enterprise SMB Share Connectivity", solution: "Configured secure Windows network share protocol handlers in Node.js to stream generated PDFs directly to authenticated internal file servers without storing sensitive artifacts on intermediate web tiers." },
         { challenge: "Responsive High-Fidelity Signature Capture", solution: "Engineered high-resolution canvas smoothing algorithms to ensure signature legality and legibility across diverse touch and stylus hardware." }
       ],
+      contribution: [
+        "Designed and built the React.js client interface with full-screen signature capture canvas.",
+        "Developed Express.js backend endpoints for employee lookup, JWT authentication, and PDF document composition.",
+        "Configured network-share SMB streaming protocols to commit files directly to secure Windows file servers.",
+        "Built administrative audit lookup tables with pagination and fast multi-parameter filtering."
+      ],
+      // Add { label, url } entries to show repository or live demo links
+      links: [],
       metrics: {
         highlight: "100% Paperless Workflow",
         type: "Measured Production Impact",
@@ -88,7 +162,6 @@ const PORTFOLIO_DATA = {
       category: "vwgds",
       domain: ["Full-Stack", "Algorithms", "Graph Theory"],
       featured: true,
-      image: "https://images.openai.com/static-rsc-4/IJkdeZ_LxzVLuPYRz8QoDx6nBTXlka5tKV8Amw1ImPPIHa8XEpzkSoCDu5MOBOd6YxniOYcm2XIOMVeaNuiUFkVYQmTei3dkUU1NUfvhyQsIFACaY-OdnTgAmSB5XVu3QFYu4-QbuHP3AmMQysLQQWcskiLC7ve_yYB0OFNr_bw?purpose=inline",
       badgeMetric: "<200ms Path Computation",
       badgeType: "production",
       summary: "A high-performance indoor navigation platform spanning 3 office buildings and 8 floors, converting architectural floorplans into weighted graphs with sub-200ms A* shortest-path routing.",
@@ -112,6 +185,14 @@ const PORTFOLIO_DATA = {
         { challenge: "Vertical Transitions (Stairs vs. Elevators)", solution: "Modeled 3D graph connections using weighted vertical transition nodes with configurable penalty costs to prioritize accessible elevator routes or faster staircase transitions." },
         { challenge: "Vector Map Performance on Low-End Devices", solution: "Implemented viewport culling and level-of-detail rendering in React to render 8 complex floor schematics smoothly at 60 FPS." }
       ],
+      contribution: [
+        "Formulated the graph data model representing spatial waypoints, obstacles, corridors, and vertical transition portals.",
+        "Implemented and benchmarked the A* search algorithm in Node.js, tuning heuristics for multi-floor transitions.",
+        "Built Python parsing scripts to extract architectural coordinates from raw blueprint diagrams.",
+        "Created the interactive React floorplan viewer with animated route overlays and responsive controls."
+      ],
+      // Add { label, url } entries to show repository or live demo links
+      links: [],
       metrics: {
         highlight: "<200 ms Across 8 Floors",
         type: "Measured Production Impact",
@@ -133,7 +214,6 @@ const PORTFOLIO_DATA = {
       category: "vwgds",
       domain: ["Machine Learning", "Full-Stack", "Data Science"],
       featured: true,
-      image: "https://images.openai.com/static-rsc-4/dK03KAPThP-pgz3_JNiX_bA_JEVX7Kcku9lBkdR_p722BT1CUfYx7WFIHcApKSIrripIJZuEq1fc8NdntulaNchliQChDyuBSm94KO0IIY00RcWeGl_pvZmF93ypkfI-hSjeymnnrsanMzWqM1Vx4Eu5CqKbfWWIuxYIh_Nwy3k?purpose=inline",
       badgeMetric: "98% Forecast Accuracy",
       badgeType: "production",
       summary: "An enterprise analytics and predictive modeling system that processes thousands of IT service tickets to project ticket volume surges and calculate exact Full-Time Equivalent (FTE) workforce needs with 98% accuracy.",
@@ -157,6 +237,14 @@ const PORTFOLIO_DATA = {
         { challenge: "Inconsistent Historical Excel Formatting", solution: "Built an intelligent Pandas ingestion engine with fuzzy column mapping and anomaly sanitization to handle variations in legacy operational spreadsheets." },
         { challenge: "Seasonality & Spike Handling", solution: "Incorporated engineered lag features (t-1, t-7, t-30) and calendar seasonality indicators (quarter-end, holiday periods) to eliminate forecast skew." }
       ],
+      contribution: [
+        "Built the automated FastAPI file-upload and Pandas ETL pipeline to ingest heterogeneous Excel spreadsheets.",
+        "Engineered time-series features (lags t-1, t-7, t-30, rolling standard deviations, day-of-week, quarter-end flags).",
+        "Trained, tuned, and evaluated the XGBoost regression model, achieving a 98% forecasting accuracy score.",
+        "Developed the FTE mathematical conversion logic and built the React.js dashboard with interactive Recharts components."
+      ],
+      // Add { label, url } entries to show repository or live demo links
+      links: [],
       metrics: {
         highlight: "98% Forecasting Accuracy",
         type: "Measured Model Evaluation",
@@ -178,7 +266,6 @@ const PORTFOLIO_DATA = {
       category: "vwgds",
       domain: ["Full-Stack", "Data Engineering", "Enterprise Systems"],
       featured: true,
-      image: "https://images.openai.com/static-rsc-4/Ol1i4Yfbi9Z2qtUZJ0W0bVEJeKWSwOR8x_QCcmGn_nVIGmZMQPfx0tpxO5lST9YtmF9oMEejE0coRHtApHY6gUD_yOC5mndQ8FPamzMQuwGxW7hsM0aLiWTBYOQurwkOHj_XZAMlGeZXo74RzDVRukC3EmEa-KO-4E7OZBRVFjI?purpose=inline",
       badgeMetric: "Audit-Ready Automation",
       badgeType: "production",
       summary: "A robust enterprise reconciliation application that automates cross-matching between IT inventory and HR employee directories, identifying asset ghost records, duplicate serials, and applying FIFO stock allocation.",
@@ -201,6 +288,15 @@ const PORTFOLIO_DATA = {
         { challenge: "Reconciling Large Fuzzy Datasets", solution: "Optimized vectorized Pandas joins and fuzzy string matching for employee names and organizational units, reducing reconciliation runtimes from hours of manual spreadsheet work to seconds." },
         { challenge: "Strict Audit Data Integrity", solution: "Implemented comprehensive Pytest test suites validating edge cases (e.g., transfers, contractor tags, serial collisions) to guarantee zero false discrepancy flags." }
       ],
+      contribution: [
+        "Architected the reconciliation logic using vectorized Pandas joins and fuzzy string matching.",
+        "Implemented the FIFO inventory prioritization algorithm to maximize equipment warranty utilization.",
+        "Developed FastAPI backend endpoints and automated report export routines.",
+        "Created the React frontend with dynamic discrepancy filtering, summary metric cards, and responsive tables.",
+        "Wrote extensive unit and integration tests using Pytest to guarantee zero false positives in audit reports."
+      ],
+      // Add { label, url } entries to show repository or live demo links
+      links: [],
       metrics: {
         highlight: "100% Automated Discrepancy Auditing",
         type: "Measured Production Impact",
@@ -222,7 +318,6 @@ const PORTFOLIO_DATA = {
       category: "vwgds",
       domain: ["Power Platform", "Enterprise Systems", "Cloud"],
       featured: false,
-      image: "https://images.openai.com/static-rsc-4/z9BFrjEHAadZMpIA6JFZ_GRtF2ZYF2ITlKZ3MRP_2Rh0qtk9q_dW9B05pIDXU25vLig5hPNpcf0N3WFD5JxacwZ4QVHUvu-VCfBWg5YyqVacLfKsdpSi8U9mdWeq4bNRoq9hL1-Q_lfXQ6-qakxSsddrRxPxshJOfNh7dykzdhc?purpose=inline",
       badgeMetric: "Up to 24 Appts/Day",
       badgeType: "production",
       summary: "A Microsoft Power Apps and SharePoint enterprise portal enabling thousands of employees to self-schedule laptop replacements across 12 daily time slots with real-time concurrency control and duplicate prevention.",
@@ -245,6 +340,14 @@ const PORTFOLIO_DATA = {
         { challenge: "Race Conditions on Slot Selection", solution: "Configured transactional SharePoint list query patch logic with immediate status-locking flags in Power Automate to prevent simultaneous double-booking of the last available slot." },
         { challenge: "Non-Technical User Adoption", solution: "Crafted a guided step-by-step wizard UI in Power Apps that automatically pulls employee metadata and presents only actionable open calendar slots." }
       ],
+      contribution: [
+        "Designed and built the Power Apps Canvas interface with multi-step booking logic and validation guards.",
+        "Structured SharePoint Online lists with relational lookups and index optimization for rapid querying.",
+        "Implemented Power Automate flows for dynamic slot verification, email notifications, and automated status transitions.",
+        "Built the administrative management screen for IT technicians to update equipment replacement outcomes."
+      ],
+      // Add { label, url } entries to show repository or live demo links
+      links: [],
       metrics: {
         highlight: "Up to 24 Appointments / Day / Site",
         type: "Measured Production Impact",
@@ -266,7 +369,6 @@ const PORTFOLIO_DATA = {
       category: "vwgds",
       domain: ["Agentic AI", "GenAI", "Automation"],
       featured: true,
-      image: "https://images.openai.com/static-rsc-4/hf7RDJKVld58jb0ACsK0XVX2k9TgJivTUT8s3v_oW86dhB2kZO4_JfJ7OmJjJ2BBxzOjDWiowTBHM-j6v7yO-SFpeui0DFQh7V56xHY8tcS-UQWWDdXVBn4rzx_jqEcceWHrZSQO9FNKf2hhZiBWlPIucPxeAD8uev5AlJzZP58?purpose=inline",
       badgeMetric: "81%–90% Projected Ticket Drop",
       badgeType: "poc-projection",
       summary: "An autonomous agentic AI proof-of-concept that interprets IT support complaints for Teams and Outlook, plans multi-step remediation actions, and executes verified PowerShell scripts to fix issues autonomously.",
@@ -290,6 +392,14 @@ const PORTFOLIO_DATA = {
         { challenge: "Safe Execution of System Automation", solution: "Implemented strict sandboxing and parameter whitelisting for PowerShell scripts, ensuring the LLM cannot generate arbitrary shell code and can only trigger approved remediation primitives." },
         { challenge: "Preventing Infinite Troubleshooting Loops", solution: "Designed stateful LangGraph checkpoints that enforce a maximum of 2 remediation attempts per scenario before automatically generating an escalation ticket." }
       ],
+      contribution: [
+        "Designed the LangGraph state machine with explicit diagnostic, action execution, verification, and escalation nodes.",
+        "Integrated Azure OpenAI with structured function calling to map user intents to remediation primitives.",
+        "Built the PowerShell script library for application cache purging, process inspection, and controlled service restart.",
+        "Created the FastAPI bridge coordinating client requests with local automation executors."
+      ],
+      // Add { label, url } entries to show repository or live demo links
+      links: [],
       metrics: {
         highlight: "6–7 Scenarios | 81%–90% Projected Drop",
         type: "Proof-of-Concept Projection",
@@ -311,7 +421,6 @@ const PORTFOLIO_DATA = {
       category: "vwgds",
       domain: ["Enterprise Security", "PKI Infrastructure", "Identity Management"],
       featured: true,
-      image: "https://images.openai.com/static-rsc-4/Nt256SK6JFLgK3S9lJdD06QZiLA4PMnRNnwal4WeapxuX0BvMuGvQcGsZEBU-_2wYrM4RF2LXEWAaW_0VAoiCY16xpZQqZe9nRiND_f7_TH9bMWiR9zcVmTXKOJ_tBNLXyXhG6icH0sbhu5coUOfSFPiqeJANlxLWuyntTrii-w?purpose=inline",
       badgeMetric: "3,000+ Cards | Zero Defects",
       badgeType: "production",
       summary: "An intensive 4-month organizational enterprise initiative configuring, validating, and provisioning 3,000+ PKI smart cards across 3 corporate locations, achieving a peak output of 160+ cards per 4-hour window with 0 deployment defects.",
@@ -334,6 +443,15 @@ const PORTFOLIO_DATA = {
         { challenge: "Peak Operational Throughput Under Strict Security", solution: "Designed parallelized staging workflows where card reading, PIN verification, and digital receipt generation operated in synchronized pipelined batches." },
         { challenge: "Zero-Tolerance for Authentication Failures", solution: "Enforced rigorous pre-handover cryptographic validation testing on live test terminals prior to physical distribution." }
       ],
+      contribution: [
+        "Configured, tested, and rebranded 3,000+ PKI smart cards across 3 corporate office locations.",
+        "Contributed consistently over an operational duration of approximately 4 months.",
+        "Executed smart card preparation, X.509 certificate provisioning, and card management system (Versasec CMS) enrollment.",
+        "Achieved a peak operational processing volume of 160+ cards within a single 4-hour session.",
+        "Performed pre-handover validation checks on physical smart card readers to ensure 100% authentication reliability."
+      ],
+      // Add { label, url } entries to show repository or live demo links
+      links: [],
       metrics: {
         highlight: "3,000+ Cards Across 3 Locations",
         type: "Measured Operational Achievement",
@@ -353,12 +471,11 @@ const PORTFOLIO_DATA = {
       id: "gst-invoice-processing",
       title: "AI-Powered GST Invoice Processing System",
       subtitle: "Autonomous Extraction & RAG Pipeline Using Google Gemini & Docker",
-      company: "Tata Consultancy Services (TCS)",
+      company: "Tata Consultancy Services",
       companyShort: "TCS",
       category: "tcs",
       domain: ["GenAI", "RAG", "Data Engineering"],
       featured: true,
-      image: "https://images.openai.com/static-rsc-4/9ggJSjVqpp6kOjTihpI5UddszXU4AgYjggJldIbkKHpt13ONu5zB9wqWMMnEO03VLbAF2Ce1WoOFuoxV9R8w7r6q9caqyam52owCNP-r412ObecKb2eRIBu6t7a651cYSJ2z6YIbUZUKcSC7EnLM7pyZlWZ5LveZAfvTjF2jwqY?purpose=inline",
       badgeMetric: "5,000+ Invoices | 98% Acc",
       badgeType: "production",
       summary: "A production-grade GenAI document intelligence system leveraging Google Gemini API and RAG to parse, extract, and structure complex multi-format GST tax invoices into relational PostgreSQL schemas with 98% accuracy.",
@@ -382,6 +499,14 @@ const PORTFOLIO_DATA = {
         { challenge: "Unstructured & Non-Standard Layouts", solution: "Engineered robust system prompts with JSON schema enforcement and fallback parsing layers to extract structured fields regardless of varying invoice column alignments." },
         { challenge: "High-Accuracy Requirement on Financial Totals", solution: "Implemented algorithmic self-consistency validation that cross-checks line item sums against parsed invoice totals before persisting to PostgreSQL." }
       ],
+      contribution: [
+        "Developed the multimodal document processing pipeline connecting Google Gemini API to Flask backend services.",
+        "Constructed the LangChain RAG workflow to parse and validate vendor tax rates against statutory rules.",
+        "Designed the normalized PostgreSQL relational database schema.",
+        "Containerized the full application stack using Docker and Docker Compose."
+      ],
+      // Add { label, url } entries to show repository or live demo links
+      links: [],
       metrics: {
         highlight: "5,000+ Invoices | 98% Accuracy",
         type: "Measured Project Evaluation",
@@ -398,12 +523,11 @@ const PORTFOLIO_DATA = {
       id: "customer-review-sentiment",
       title: "Customer Review Sentiment Analysis & Insights",
       subtitle: "NLP Classification at Scale Using TF-IDF, Random Forest & Deep LSTM",
-      company: "Tata Consultancy Services (TCS)",
+      company: "Tata Consultancy Services",
       companyShort: "TCS",
       category: "tcs",
       domain: ["Machine Learning", "NLP", "Deep Learning"],
       featured: false,
-      image: "https://images.openai.com/static-rsc-4/TmSGs4AtFepb23qiyX55sIg-4uim5c7RGRLRChlYlqmT2rN8zMlkhVLP6BNN--AKHGjFoQdGrMAuZ18M3jCRs3M2Lb0p2Xu-CZNCc5CJJDnafBG1S9x4aUxxShX4Sbg2GBx-Jgp0LEncX6UADTMF8AbW0XxUjZhLN3hA4fpH9C4?purpose=inline",
       badgeMetric: "150,000+ Records Analyzed",
       badgeType: "production",
       summary: "A large-scale natural language processing and deep learning pipeline benchmarking TF-IDF with Naive Bayes, Random Forest, and Bi-LSTM neural networks across 150,000+ Amazon customer reviews.",
@@ -427,6 +551,14 @@ const PORTFOLIO_DATA = {
         { challenge: "Handling Sarcasm & Negation", solution: "Transitioned from bag-of-words to sequential LSTM architectures with pre-trained word embeddings, allowing the model to capture inverted sentiment contexts (e.g., 'not bad at all')." },
         { challenge: "Imbalanced Rating Distributions", solution: "Applied SMOTE synthetic oversampling and class-weighted loss functions to ensure high sensitivity for critical negative reviews." }
       ],
+      contribution: [
+        "Built the text ingestion and cleaning pipeline capable of processing 150K+ reviews efficiently.",
+        "Implemented and tuned the classical classification algorithms and deep LSTM architectures.",
+        "Conducted hyperparameter tuning and model evaluation using confusion matrices and ROC-AUC curves.",
+        "Developed the Streamlit interactive dashboard for demonstration and live sentiment inference."
+      ],
+      // Add { label, url } entries to show repository or live demo links
+      links: [],
       metrics: {
         highlight: "150,000+ Reviews Classified",
         type: "Measured Project Benchmark",
@@ -451,7 +583,6 @@ const PORTFOLIO_DATA = {
       category: "academic",
       domain: ["Big Data", "Machine Learning", "Full-Stack"],
       featured: true,
-      image: "https://images.openai.com/static-rsc-4/w8VuUEIuk4nYqVoJeX_CF0Fq8xwcjI2aBEb97gVqXwL0yLN0_k38YDJP6kqAihmp0AyaCnbaUptp8dIibaZYH2mn9G0Jr1gfOpo4RfilsFTUSl6RU6Cd8UzFdz77GzQkvQ9fzX2XzKKmn_QY728XOGEYrVtkXJAFoaz5QEOLY0g?purpose=inline",
       badgeMetric: "40% Out-of-Stock Drop",
       badgeType: "production",
       summary: "A distributed big data inventory management and demand forecasting engine combining Apache Spark batch analytics with Java Spring Boot microservices, achieving 92% prediction accuracy and a 40% reduction in stockouts.",
@@ -475,6 +606,14 @@ const PORTFOLIO_DATA = {
         { challenge: "Scalable Processing of High-Velocity Sales Logs", solution: "Architected PySpark DataFrame distributed transformations to aggregate transaction logs by geography and hour without single-node memory bottlenecks." },
         { challenge: "High Seasonality and Perishable Lifespans", solution: "Tuned LSTM sequence models with multi-variate features including holiday flags, temperature, and perishable expiration windows." }
       ],
+      contribution: [
+        "Architected the PySpark distributed pipeline to clean and aggregate raw sales streams across product categories.",
+        "Built and trained the LSTM forecasting model achieving a 92% prediction accuracy score.",
+        "Implemented Java Spring Boot microservices for inventory management and replenishment alerting.",
+        "Developed the React frontend dashboard displaying dark-store stock turnover and predicted restock timelines."
+      ],
+      // Add { label, url } entries to show repository or live demo links
+      links: [],
       metrics: {
         highlight: "92% Accuracy | 40% Less Stockouts",
         type: "Measured Research Benchmark",
@@ -496,7 +635,6 @@ const PORTFOLIO_DATA = {
       category: "academic",
       domain: ["Big Data", "Algorithms", "Data Engineering"],
       featured: false,
-      image: "https://images.openai.com/static-rsc-4/gbUjspYTa5CIACcxi5A9zJH-bwrB5xIjGLjGeNJcVd3luJGPpawrU15Z24x-5XEY8-5Ndld7CnxAs75hPTmOzmMNvpxtU22ivy6L8KuKePtM1gTQFPMBikTiZRkB_T7gwLFLSj4ajCA5mM6eDfvsG3cQyhzION07OMBrjfGbw-I?purpose=inline",
       badgeMetric: "Sub-ms Redis Retrieval",
       badgeType: "production",
       summary: "A distributed big data market basket recommendation engine utilizing Apache Spark and Apriori association rule mining to uncover co-purchasing affinities, backed by HBase NoSQL storage and Redis sub-millisecond caching.",
@@ -520,6 +658,14 @@ const PORTFOLIO_DATA = {
         { challenge: "Combinatorial Explosion of Candidate Itemsets", solution: "Implemented minimum support threshold pre-filtering and distributed broadcast variables in Spark to prune unpromising itemset combinations early." },
         { challenge: "Low Latency at Checkout Scale", solution: "Decoupled the heavy Spark offline rule extraction from the online checkout path by pushing top-N rules into Redis caches." }
       ],
+      contribution: [
+        "Implemented the distributed Apriori algorithm using PySpark RDDs and DataFrames.",
+        "Designed the HBase schema to store generated rules with item IDs as row keys for fast batch scanning.",
+        "Integrated Redis caching pipelines to store top recommendation rules for instant online serving.",
+        "Evaluated association quality across varying support and confidence thresholds."
+      ],
+      // Add { label, url } entries to show repository or live demo links
+      links: [],
       metrics: {
         highlight: "Distributed Scale & Sub-ms Cache",
         type: "Measured Architecture Benchmark",
@@ -541,7 +687,6 @@ const PORTFOLIO_DATA = {
       category: "academic",
       domain: ["Machine Learning", "Deep Learning", "Reinforcement Learning"],
       featured: true,
-      image: "https://images.openai.com/static-rsc-4/WCntFXWHf8eU0dpoWwxLiedVxY7qvyFcY-74BTCnTNINI0h2vdE5o4km0fto6D9lHa19oPsPCkJXcH88_bFhiyjPH5OcyvG9OWBem2LBwZh6D2GBF-cFba0xKbblHN95Lbb4CHt5IJcuYOA2aiFUDan5Ha5wAT7RJ82zHA4KKyI?purpose=inline",
       badgeMetric: "97% Acc | 22% Less FP",
       badgeType: "production",
       summary: "An advanced reinforcement learning fraud prevention system utilizing Deep Q-Networks (DQN) and Apache Kafka streaming to detect financial fraud across 100K+ transactions with 97% accuracy while cutting false alarms by 22%.",
@@ -564,6 +709,14 @@ const PORTFOLIO_DATA = {
         { challenge: "Extreme Class Imbalance (<0.2% Fraud)", solution: "Utilized prioritized experience replay in the DQN and reward scaling factors to prevent the agent from collapsing into predicting all transactions as legitimate." },
         { challenge: "Reducing Costly False Positives", solution: "Formulated a penalty multiplier for false alarms, which successfully decreased false alerts by 22% without sacrificing recall." }
       ],
+      contribution: [
+        "Formulated the fraud detection problem into an RL environment with state, action, and reward specifications.",
+        "Built and trained the DQN neural network architecture with experience replay in TensorFlow/Keras.",
+        "Configured Apache Kafka streaming topics to feed transaction batches into the model in real time.",
+        "Engineered reward matrices to heavily penalize false positive blocks while rewarding confirmed fraud catches."
+      ],
+      // Add { label, url } entries to show repository or live demo links
+      links: [],
       metrics: {
         highlight: "97% Accuracy | -22% False Positives",
         type: "Measured Model Benchmark",
@@ -585,7 +738,6 @@ const PORTFOLIO_DATA = {
       category: "academic",
       domain: ["Machine Learning", "Data Science", "Fintech"],
       featured: false,
-      image: "https://images.openai.com/static-rsc-4/9aj807KSOd-gk_rkcWx-srX4IeCmC0CSrBHLknWlEzxJFjAqhhn7UyzuibelfZy1OoOhIEHtMezEQh7MyoNCflXfmJPt6WHuOFc0Zj0wYsdbpJjEud4rWWJgg1YRRq2iODkQkcYggnsf8QJg5gMEm7RE6FR9Tf-W7osSlqmZ_nk?purpose=inline",
       badgeMetric: "85% Acc | 60% Faster",
       badgeType: "production",
       summary: "A machine learning and predictive credit-risk assessment platform designed to automate corporate loan eligibility analysis, achieving 85% approval accuracy while cutting evaluation turnaround times by 60%.",
@@ -608,6 +760,14 @@ const PORTFOLIO_DATA = {
         { challenge: "Model Interpretability in Financial Compliance", solution: "Extracted SHAP / feature importance plots to ensure loan officers understand why a corporate application was flagged, satisfying compliance explainability." },
         { challenge: "Handling Multi-Industry Discrepancies", solution: "Normalized financial ratios against sector-specific baselines (e.g., manufacturing vs. SaaS services)." }
       ],
+      contribution: [
+        "Designed the automated financial ratio calculation pipeline in Pandas to extract key credit indicators.",
+        "Trained and evaluated ensemble classifiers on corporate financial profiles, achieving 85% agreement with underwriting decisions.",
+        "Incorporated feature explainability routines to highlight key factors (e.g. debt coverage, revenue trends) driving risk scores.",
+        "Built PostgreSQL schema for persistent loan application logging and real-time status tracking."
+      ],
+      // Add { label, url } entries to show repository or live demo links
+      links: [],
       metrics: {
         highlight: "85% Accuracy | 60% Faster Turnaround",
         type: "Measured System Benchmark",
@@ -621,37 +781,101 @@ const PORTFOLIO_DATA = {
     }
   ],
 
+  // match: optional pattern used to find the projects that use a skill (defaults to its name)
   skills: {
     categories: [
       {
-        name: "Generative AI & LLMs",
-        icon: "sparkles",
-        skills: ["Google Gemini API", "LangChain", "LangGraph", "Retrieval-Augmented Generation (RAG)", "Azure OpenAI", "Prompt Engineering", "Autonomous Agents", "Multimodal Extraction"]
-      },
-      {
-        name: "Machine Learning & Data Science",
-        icon: "brain",
-        skills: ["XGBoost", "Scikit-learn", "TensorFlow", "Keras", "LSTM", "Deep Q-Networks (DQN)", "Pandas", "NumPy", "Time-Series Forecasting", "NLP & TF-IDF"]
-      },
-      {
-        name: "Backend & Systems",
-        icon: "server",
-        skills: ["FastAPI", "Python", "Node.js", "Express.js", "Java Spring Boot", "Flask", "RESTful APIs", "JWT & RBAC", "Uvicorn"]
-      },
-      {
-        name: "Big Data & Storage",
-        icon: "database",
-        skills: ["Apache Spark", "PySpark", "Hadoop", "HBase", "Apache Kafka", "PostgreSQL", "Redis", "Prisma ORM", "SharePoint Lists"]
+        name: "Programming Languages",
+        skills: [
+          { name: "Python" },
+          { name: "JavaScript (ES6+)", match: "javascript" },
+          { name: "Java", match: "\\bjava\\b" },
+          { name: "PowerShell Automation", match: "powershell" }
+        ]
       },
       {
         name: "Frontend & Low-Code",
-        icon: "layout",
-        skills: ["React.js", "Vite", "Tailwind CSS", "JavaScript (ES6+)", "Recharts", "HTML5 Canvas", "Microsoft Power Apps", "Power Automate"]
+        skills: [
+          { name: "React.js" },
+          { name: "Vite" },
+          { name: "Tailwind CSS" },
+          { name: "Recharts" },
+          { name: "HTML5 Canvas" },
+          { name: "Microsoft Power Apps", match: "power apps" },
+          { name: "Power Automate" }
+        ]
       },
       {
-        name: "DevOps & Cloud Tools",
-        icon: "terminal",
-        skills: ["Docker", "Git / GitHub", "Windows Server / IIS", "Linux", "SMB Shares", "PowerShell Automation", "Pytest", "Postman"]
+        name: "Backend",
+        skills: [
+          { name: "FastAPI" },
+          { name: "Node.js" },
+          { name: "Express.js" },
+          { name: "Java Spring Boot", match: "spring boot" },
+          { name: "Flask" },
+          { name: "RESTful APIs", match: "\\brest(ful)?\\b" },
+          { name: "JWT & RBAC", match: "jwt|rbac" },
+          { name: "Uvicorn" }
+        ]
+      },
+      {
+        name: "AI & Machine Learning",
+        skills: [
+          { name: "XGBoost" },
+          { name: "Scikit-learn" },
+          { name: "TensorFlow" },
+          { name: "Keras" },
+          { name: "LSTM" },
+          { name: "Deep Q-Networks (DQN)", match: "dqn" },
+          { name: "Pandas" },
+          { name: "NumPy" },
+          { name: "Time-Series Forecasting", match: "time-series|forecasting" },
+          { name: "NLP & TF-IDF", match: "\\bnlp\\b|tf-idf" }
+        ]
+      },
+      {
+        name: "Generative & Agentic AI",
+        skills: [
+          { name: "Google Gemini API", match: "gemini" },
+          { name: "LangChain" },
+          { name: "LangGraph" },
+          { name: "Retrieval-Augmented Generation (RAG)", match: "\\brag\\b" },
+          { name: "Azure OpenAI" },
+          { name: "Prompt Engineering", match: "prompt" },
+          { name: "Autonomous Agents", match: "autonomous.*agent|agentic" },
+          { name: "Multimodal Extraction", match: "multimodal" }
+        ]
+      },
+      {
+        name: "Databases & Big Data",
+        skills: [
+          { name: "PostgreSQL" },
+          { name: "Redis" },
+          { name: "HBase" },
+          { name: "Apache Spark" },
+          { name: "PySpark" },
+          { name: "Hadoop" },
+          { name: "Apache Kafka" },
+          { name: "Prisma ORM" },
+          { name: "SharePoint Lists", match: "sharepoint" }
+        ]
+      },
+      {
+        name: "Cloud & DevOps",
+        skills: [
+          { name: "Docker" },
+          { name: "Windows Server / IIS", match: "windows server|\\biis\\b" },
+          { name: "Linux" },
+          { name: "SMB Shares", match: "\\bsmb\\b" }
+        ]
+      },
+      {
+        name: "Developer Tools",
+        skills: [
+          { name: "Git / GitHub", match: "\\bgit(hub)?\\b" },
+          { name: "Pytest" },
+          { name: "Postman" }
+        ]
       }
     ]
   },
@@ -664,9 +888,10 @@ const PORTFOLIO_DATA = {
   ],
 
   achievements: [
+    { title: "Top 10 Intern", organization: "Volkswagen Group Digital Solutions India", detail: "Ranked among the top 10 interns." },
     { title: "DataQuest ML Hackathon Finalist", organization: "HackMIT", detail: "Finalist among 150+ participating inter-collegiate machine learning teams." },
     { title: "University Tech Initiatives Leader", organization: "MIT WPU", detail: "Organized and managed 5+ university tech initiatives and hackathons promoting innovation." },
-    { title: "3,000+ PKI Smart Card Provisioning", organization: "VWGDS", detail: "Maintained 100% operational accuracy across 3 campuses with zero reported deployment defects." }
+    { title: "3,000+ PKI Smart Card Provisioning", organization: "Volkswagen Group Digital Solutions India", detail: "Maintained 100% operational accuracy across 3 campuses with zero reported deployment defects." }
   ]
 };
 

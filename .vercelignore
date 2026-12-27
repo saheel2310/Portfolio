@@ -1,0 +1,6 @@
+# Only needed for local use and Render; the site itself is index.html and assets/
+server.py
+requirements.txt
+render.yaml
+*.md
+.github

@@ -1,7 +1,7 @@
 # Complete Project Portfolio — Detailed Case Studies
 **Author:** Saheel Kakaiya  
 **Role:** AI & Data Science Engineer | Full-Stack & GenAI Developer  
-**Contact:** saheelkakaiya23@gmail.com | +91 9892520137 | [linkedin.com/in/saheel2310](https://linkedin.com/in/saheel2310)  
+**Contact:** saheelkakaiya23@gmail.com | +91 9892520137 | [linkedin.com/in/saheel-kakaiya2310](https://www.linkedin.com/in/saheel-kakaiya2310/)  
 **Location:** Pune, Maharashtra, India  
 
 ---

@@ -16,21 +16,53 @@
 
 ---
 
+## 🧭 The Site
+
+The design borrows from the indoor navigation project: the hero is a floorplan, and a real A* search routes from the visitor to the cursor.
+
+- 12 projects and 1 enterprise milestone, each with a full case study, a shareable `#project/<id>` link and a drawing of how it works
+- Project search, company and topic filters, and clickable technology tags
+- Skills directory that shows which projects used each skill
+- Dark and light themes, keyboard support and reduced-motion support
+
+---
+
 ## 📂 Repository Structure
 
 ```text
 PORTFOLIO/
-├── index.html                   # Interactive portfolio web application (zero-dependency)
-├── server.py                    # Lightweight local development preview server
-├── PROJECTS_PORTFOLIO.md        # Comprehensive 10-section case studies (for GitHub/LinkedIn)
-├── README.md                    # Repository documentation and deployment guide
+├── index.html               # Page structure and static copy
+├── server.py                # Static server (serves only index.html and assets/)
+├── render.yaml              # Render deployment
+├── PROJECTS_PORTFOLIO.md    # Long-form case studies
 └── assets/
     ├── css/
-    │   └── styles.css           # Modern CSS3 with dark/light themes, glassmorphism & responsive layouts
-    └── js/
-        ├── projects-data.js     # Structured dataset of all 12 projects + organizational activity
-        └── app.js               # Reactive application controller (search, filters, case-study modal)
+    │   ├── tokens.css       # Colours, type scale, themes
+    │   ├── base.css         # Reset, buttons, shared elements
+    │   ├── sections.css     # Page sections and project drawings
+    │   └── case-study.css   # Case study view
+    ├── js/
+    │   ├── projects-data.js # All content: profile, experience, projects, skills
+    │   ├── hero-map.js      # Hero floorplan and A* search
+    │   ├── visuals.js       # One drawing per project
+    │   ├── render.js        # About, experience, skills, education
+    │   ├── projects.js      # Project list, filters, case studies
+    │   ├── motion.js        # Entrance and scroll animation
+    │   └── app.js           # Theme, navigation, start-up
+    ├── fonts/               # Archivo (self-hosted, OFL licence)
+    ├── vendor/              # Motion, trimmed to the functions used (MIT licence)
+    ├── img/                 # Favicon and social preview
+    └── resume/              # Resume PDF
 ```
+
+### Updating content
+
+Edit `assets/js/projects-data.js`:
+
+- **Add a project:** copy an existing entry in `projects`. A drawing in `visuals.js` under the same `id` is optional.
+- **Add a repository or demo link:** fill in the project's `links`, e.g. `links: [{ label: "GitHub", url: "https://..." }]`.
+- **Add role dates or a location:** fill in `period`, `start`, `end` and `location` in `experience`. Roles with dates also appear on the timeline.
+- **Replace the resume:** overwrite `assets/resume/Saheel_Kakaiya_Resume.pdf`.
 
 ---
 
@@ -45,7 +77,7 @@ Run the included `server.py` script from the portfolio folder:
 ```powershell
 python server.py
 ```
-This automatically hosts the site at `http://localhost:3000` and opens it in your default browser.
+This hosts the site at `http://localhost:3000`.
 
 ### Option 3: Node / npx serve
 ```bash
@@ -76,8 +108,12 @@ The included `render.yaml` configures a free Python web service that serves the 
 3. Under **Branch**, select `main` and root `/`, then click **Save**.
 4. Your portfolio will be live at `https://your-username.github.io/portfolio/` within minutes!
 
-### Deploying to Vercel or Netlify
-- Drag and drop the `PORTFOLIO` folder onto the **Netlify Drop** or **Vercel** dashboard for instant global CDN hosting.
+### Deploying to Vercel
+The site is static, so there is nothing to build. `vercel.json` turns framework detection off and `.vercelignore` keeps the Python server and notes out of the deployment.
+
+1. Go to [vercel.com/new](https://vercel.com/new), sign in with GitHub and import this repository.
+2. Leave the framework preset as **Other**, the root directory as `./` and the build settings empty.
+3. Click **Deploy**. Later pushes to `main` update the live site automatically.
 
 ---
 
@@ -109,5 +145,5 @@ The included `render.yaml` configures a free Python web service that serves the 
 - **Name:** Saheel Kakaiya
 - **Email:** [saheelkakaiya23@gmail.com](mailto:saheelkakaiya23@gmail.com)
 - **Phone:** +91 9892520137
-- **LinkedIn:** [linkedin.com/in/saheel2310](https://linkedin.com/in/saheel2310)
+- **LinkedIn:** [linkedin.com/in/saheel-kakaiya2310](https://www.linkedin.com/in/saheel-kakaiya2310/)
 - **Education:** B.Tech in CSE (Artificial Intelligence & Data Science), MIT WPU Pune (2022–2026)
