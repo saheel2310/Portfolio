@@ -471,7 +471,7 @@ E-commerce businesses receive enormous volumes of user reviews across hundreds o
 ---
 
 # Section 3: Academic & Personal Projects
-*4 Advanced Machine Learning, Big Data & Distributed Systems Projects*
+*5 Advanced Machine Learning, NLP, Big Data & Distributed Systems Projects*
 
 ---
 
@@ -674,3 +674,33 @@ Evaluating corporate creditworthiness involves analyzing multi-year financial st
 - **Accuracy:** Reached **85% loan approval prediction accuracy** evaluated against historical underwriting committee decisions.
 - **Turnaround Velocity:** Designed to cut manual loan evaluation review cycles by approximately **60%**.
 - **Scale:** Evaluated and analyzed across a framework of **100+ corporate loan application workflows**.
+
+---
+
+## Project 13: MIDVA – Morphology-Informed Devanagari Vocabulary-Aware Tokenizer
+**Research Project | NLP / Computational Linguistics**
+
+### 1. Overview
+MIDVA is a morphology-aware, vocabulary-informed tokenizer for Devanagari-based languages. It addresses inefficient subword segmentation in existing multilingual tokenizers by preserving meaningful linguistic units, reducing unnecessary fragmentation, and improving tokenization efficiency across low-resource Indian languages.
+
+### 2. Problem Statement
+Existing multilingual tokenizers often struggle with morphologically rich Indian languages. They frequently split meaningful words into multiple smaller subword units, increasing token counts and potentially losing important linguistic structure.
+
+### 3. Key Features
+- **Morphology-Aware Tokenization:** Considers linguistic structure rather than relying entirely on conventional subword segmentation.
+- **Multilingual Support:** Hindi, Sanskrit, Nepali, Maithili, Marathi, Konkani, and Dogri.
+- **Vocabulary Optimization:** A 64K ULM vocabulary to improve coverage and tokenization efficiency.
+- **Model Benchmarking:** Compared against mBERT, XLM-R, and Mistral baselines.
+- **Performance Evaluation:** Type-Token Ratio (TTR), Word Fragmentation Rate (WFR), and other linguistic metrics.
+
+### 4. Tech Stack
+`Python`, `NLP`, `Tokenization`, `Computational Linguistics`, `mBERT`, `XLM-R`, `Mistral`, `Statistical Evaluation`.
+
+### 5. My Contribution
+Worked on the tokenizer design, morphological analysis, vocabulary development, experimentation, and comparative evaluation. A major part was identifying fragmentation patterns in existing tokenizers and developing an approach that better preserves meaningful word structures in Devanagari-based languages.
+
+### 6. Reported Results
+- **Hindi WFR:** 28.54% → 5.88%
+- **Sanskrit WFR:** 70.76% → 25.15%
+- **TTR correlation (r):** 0.85
+- **Vocabulary size:** 64K (ULM)

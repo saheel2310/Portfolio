@@ -12,7 +12,7 @@
 - ⚡ **<200 ms** Heuristic A* indoor route computation across 3 buildings and 8 floors
 - 📄 **5,000+** Multimodal GST invoices processed via Gemini & RAG with 98% accuracy
 - 🤖 **81%–90%** Projected ticket reduction via Agentic AI automated L1 troubleshooting (PoC projection)
-- 🚀 **12+** Production and research engineering projects across AI, Full-Stack, and Big Data
+- 🚀 **13+** Production and research engineering projects across AI, Full-Stack, and Big Data
 
 ---
 
@@ -20,7 +20,7 @@
 
 The design borrows from the indoor navigation project: the hero is a floorplan, and a real A* search routes from the visitor to the cursor.
 
-- 12 projects and 1 enterprise milestone, each with a full case study, a shareable `#project/<id>` link and a drawing of how it works
+- 13 projects and 1 enterprise milestone, each with a full case study, a shareable `#project/<id>` link and a drawing of how it works
 - Project search, company and topic filters, and clickable technology tags
 - Skills directory that shows which projects used each skill
 - Dark and light themes, keyboard support and reduced-motion support
@@ -119,6 +119,7 @@ The site is static, so there is nothing to build. `vercel.json` turns framework 
 11. **Big Data Recommendation System – Apriori Algorithm** (`PySpark`, `Apache Spark`, `Hadoop`, `HBase`, `Redis`)
 12. **Credit Card Fraud Detection with Reinforcement Learning** (`TensorFlow`, `DQN`, `Apache Kafka`, `Scikit-learn`)
 13. **Corporate Loan Approval & Risk Assessment System** (`Python`, `Scikit-learn`, `Pandas`, `PostgreSQL`, `REST APIs`)
+14. **MIDVA: Morphology-Informed Devanagari Tokenizer** (`Python`, `NLP`, `Tokenization`, `mBERT`, `XLM-R`, `Mistral`)
 
 ---
 

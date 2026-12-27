@@ -1,6 +1,6 @@
 /**
  * Complete Project Portfolio Data - Saheel Kakaiya
- * 12 Enterprise, AI & Big Data Projects + 1 Enterprise Organizational Milestone
+ * 13 Enterprise, AI & Big Data Projects + 1 Enterprise Organizational Milestone
  */
 
 const PORTFOLIO_DATA = {
@@ -28,7 +28,7 @@ const PORTFOLIO_DATA = {
       { value: "<200 ms", label: "Route Computation", sub: "A* indoor pathfinding across 3 buildings & 8 floors" },
       { value: "5,000+", label: "GST Invoices Processed", sub: "GenAI + RAG extraction pipeline with 98% accuracy" },
       { value: "81%–90%", label: "Projected Ticket Reduction", sub: "Agentic AI automated troubleshooting for Teams & Outlook" },
-      { value: "12+", label: "Production & AI Projects", sub: "Spanning Enterprise Systems, GenAI, ML & Big Data" }
+      { value: "13+", label: "Production & AI Projects", sub: "Spanning Enterprise Systems, GenAI, ML & Big Data" }
     ]
   },
 
@@ -83,7 +83,7 @@ const PORTFOLIO_DATA = {
   ],
 
   // Large showcases, in display order. Every other project appears in the index below them.
-  showcase: ["agentic-ai-it-support", "smart-indoor-navigation", "gst-invoice-processing", "operational-analytics-fte"],
+  showcase: ["agentic-ai-it-support", "smart-indoor-navigation", "midva-tokenizer", "gst-invoice-processing", "operational-analytics-fte"],
 
   // Domain filters: each groups the finer-grained domain tags used on projects.
   domainFilters: [
@@ -561,8 +561,59 @@ const PORTFOLIO_DATA = {
     },
 
     // =========================================================================
-    // SECTION 3: ACADEMIC & PERSONAL RESEARCH PROJECTS - 4 Projects
+    // SECTION 3: ACADEMIC & PERSONAL RESEARCH PROJECTS - 5 Projects
     // =========================================================================
+    {
+      id: "midva-tokenizer",
+      title: "MIDVA: Morphology-Informed Devanagari Tokenizer",
+      subtitle: "Morphology-Informed Devanagari Vocabulary-Aware Tokenizer for Seven Languages",
+      company: "Academic & Personal Project",
+      companyShort: "Academic",
+      category: "academic",
+      domain: ["NLP", "Computational Linguistics", "Research"],
+      badgeMetric: "Hindi WFR 28.54% to 5.88%",
+      badgeType: "research",
+      summary: "A morphology-aware, vocabulary-informed tokenizer for seven Devanagari-based languages. It preserves meaningful linguistic units, reduces unnecessary word fragmentation and improves tokenization efficiency for low-resource Indian languages.",
+      problemStatement: "Existing multilingual tokenizers often struggle with morphologically rich Indian languages. They frequently split meaningful words into multiple smaller subword units, increasing token counts and potentially losing important linguistic structure.",
+      systemOverview: "MIDVA builds morphological awareness into the tokenization process instead of relying entirely on conventional subword segmentation. It combines morphological analysis with a 64K ULM vocabulary, covers Hindi, Sanskrit, Nepali, Maithili, Marathi, Konkani and Dogri, and was compared against mBERT, XLM-R and Mistral baselines.",
+      architecture: {
+        tokenizer: "Morphology-aware segmentation that considers linguistic structure",
+        vocabulary: "64K ULM vocabulary, developed to improve coverage and tokenization efficiency",
+        languages: "Hindi, Sanskrit, Nepali, Maithili, Marathi, Konkani and Dogri",
+        baselines: "mBERT, XLM-R and Mistral",
+        evaluation: "Type-Token Ratio (TTR), Word Fragmentation Rate (WFR) and other linguistic metrics"
+      },
+      keyFeatures: [
+        { title: "Morphology-Aware Tokenization", detail: "Considers linguistic structure rather than relying entirely on conventional subword segmentation." },
+        { title: "Seven Devanagari Languages", detail: "Works across Hindi, Sanskrit, Nepali, Maithili, Marathi, Konkani and Dogri." },
+        { title: "64K Optimized Vocabulary", detail: "A ULM vocabulary developed to improve coverage and tokenization efficiency." },
+        { title: "Baseline Benchmarking", detail: "Tokenization performance compared against mBERT, XLM-R and Mistral." }
+      ],
+      techStack: ["Python", "NLP", "Tokenization", "Computational Linguistics", "mBERT", "XLM-R", "Mistral", "Statistical Evaluation"],
+      challenges: [
+        { challenge: "Meaningful Words Split into Fragments", solution: "Identified fragmentation patterns in existing tokenizers and developed an approach that better preserves meaningful word structures." },
+        { challenge: "Measuring Tokenization Quality", solution: "Evaluated with Type-Token Ratio, Word Fragmentation Rate and other linguistic metrics, alongside established multilingual baselines." }
+      ],
+      contribution: [
+        "Worked on the tokenizer design and morphological analysis.",
+        "Identified fragmentation patterns in existing tokenizers and developed an approach that better preserves word structure in Devanagari-based languages.",
+        "Worked on developing the 64K vocabulary.",
+        "Ran experiments and comparative evaluation against mBERT, XLM-R and Mistral."
+      ],
+      // Add { label, url } entries to show repository or live demo links
+      links: [],
+      metrics: {
+        highlight: "Hindi Word Fragmentation: 28.54% to 5.88%",
+        type: "Reported Research Result",
+        stats: [
+          "Hindi Word Fragmentation Rate (WFR) reduced from 28.54% to 5.88%.",
+          "Sanskrit Word Fragmentation Rate (WFR) reduced from 70.76% to 25.15%.",
+          "Reported TTR correlation coefficient (r) of 0.85.",
+          "64K ULM vocabulary."
+        ]
+      }
+    },
+
     {
       id: "quick-commerce-inventory",
       title: "Smart Quick-Commerce Inventory & Demand Prediction",
@@ -815,7 +866,9 @@ const PORTFOLIO_DATA = {
           { name: "Pandas" },
           { name: "NumPy" },
           { name: "Time-Series Forecasting", match: "time-series|forecasting" },
-          { name: "NLP & TF-IDF", match: "\\bnlp\\b|tf-idf" }
+          { name: "NLP & TF-IDF", match: "\\bnlp\\b|tf-idf" },
+          { name: "Tokenization" },
+          { name: "Computational Linguistics" }
         ]
       },
       {

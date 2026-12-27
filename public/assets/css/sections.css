@@ -304,6 +304,9 @@
 .v-token.is-bad { fill: var(--surface-2); stroke: var(--text); }
 .v-bar { fill: var(--text); transform-origin: 0 260px; transform: scaleY(0); }
 .is-live .v-bar { transform: none; transition: transform 0.7s calc(var(--i) * 50ms) var(--ease); }
+.v-hbar { fill: var(--text); transform-origin: 84px 0; transform: scaleX(0); }
+.v-hbar.is-after { fill: var(--signal); stroke: var(--route-casing); stroke-width: 1.5; }
+.is-live .v-hbar { transform: none; transition: transform 0.9s 0.2s var(--ease); }
 .v-restock { fill: none; stroke: var(--accent-text); stroke-width: 2; stroke-dasharray: 5 5; }
 .v-bar.is-low { fill: var(--signal); stroke: var(--route-casing); stroke-width: 1.5; }
 .v-dot { fill: var(--line-strong); }

@@ -237,6 +237,15 @@ const VISUALS = {
       <text class="v-big" x="450" y="268" text-anchor="end">LSTM: positive</text>`)
   },
 
+  'midva-tokenizer': (() => {
+    const bars = [['Hindi', 28.54, 5.88, 48], ['Sanskrit', 70.76, 25.15, 186]];
+    const bar = (value, y, cls, label) => `<rect class="v-hbar ${cls}" x="84" y="${y}" width="${(value * 4.2).toFixed(1)}" height="32"/><text class="v-note" x="16" y="${y + 21}">${label}</text><text class="v-strong" x="${(94 + value * 4.2).toFixed(1)}" y="${y + 22}">${value}%</text>`;
+    return {
+      caption: 'Word Fragmentation Rate, lower is better. Hindi falls from 28.54% to 5.88%, and Sanskrit from 70.76% to 25.15%.',
+      html: svg(bars.map(([name, before, after, y]) => `<text class="v-big" x="16" y="${y}">${name}</text>${bar(before, y + 16, '', 'Before')}${bar(after, y + 56, 'is-after', 'MIDVA')}`).join(''))
+    };
+  })(),
+
   'quick-commerce-inventory': (() => {
     const levels = [150, 96, 184, 52, 128, 70, 166, 40, 112];
     return {
